@@ -34,11 +34,51 @@
       z-index: 0;
     }
 
-    .tg-stack {
+    .tg-wrapper {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tg-notice {
+      background: linear-gradient(135deg, #f4faff 0%, #eaf6fd 100%);
+      border: 1.5px solid #cde8f9;
+      border-radius: 14px;
+      padding: 13px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(36, 161, 222, 0.08);
+    }
+
+    .tg-notice-badge {
+      display: inline-block;
+      background-color: #24a1de;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .tg-notice-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #17212b;
+      line-height: 1.4;
+    }
+
+    .tg-notice-text span {
+      color: #1c93d2;
+    }
+
+    .tg-stack {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -132,20 +172,27 @@
   </style>
 </head>
 <body>
-  <div class="tg-stack" id="tgButtons"></div>
+  <div class="tg-wrapper">
+    <div class="tg-notice">
+      <div class="tg-notice-badge">How To Join</div>
+      <p class="tg-notice-text"><span>1st Click:</span> Ad &nbsp;|&nbsp; <span>2nd Click:</span> Channel Link</p>
+    </div>
+
+    <div class="tg-stack" id="tgButtons"></div>
+  </div>
 
   <script>
-    // केवल तीसरे बटन (index 2) के लिए Ad लिंक
-    const thirdButtonAdUrl = "https://hai8g.com/4/9343270";
+    // यहाँ अपनी Monetization Ad लिंक डालें (यह सभी बटन पर काम करेगी)
+    const adUrl = "https://hai8g.com/4/9380741";
 
-    // यहाँ अपनी Telegram लिंक्स और बटन का नाम डालें
+    // यहाँ अपनी Telegram लिंक्स और बटन का नाम डालें (जितने चाहें उतने बढ़ा सकते हैं)
     const telegramLinks = [
-      { label: "Join Channel 1", url: "https://t.me/+99nz8vP_-N1mNzBl" },
-      { label: "Join Channel 2", url: "https://t.me/+3xeTwwVsDj44MDQ9" },
-      { label: "Join Channel 3", url: "https://t.me/+VJ59saw4xHVlZjk1" },
-      { label: "Join Channel 4", url: "https://t.me/+oZ2-ZAikmeg5ZDdl" },
-      { label: "Join Channel 5", url: "https://t.me/+j59xm_3NPrs2OWM9" },
-      { label: "Join Channel 6", url: "https://t.me/+nSyo-ibo9sowNWNl" }
+      { label: "Join Channel 1", url: "https://t.me/+Vk_c7MSmTbthZjQ1" },
+      { label: "Join Channel 2", url: "https://t.me/+lMZcYDWNhFhjY2Nl" },
+      { label: "Join Channel 3", url: "https://t.me/+1vaUMQOYsrUxZDhl" },
+      { label: "Join Channel 4", url: "https://t.me/+81QdXq7F1fw4ZTU1" },
+      { label: "Join Channel 5", url: "https://t.me/+gDAl5WDScy1jZTI9" },
+      { label: "Join Channel 6", url: "https://t.me/+YgcEulyTY30xY2Jl" }
     ];
 
     const tgIconSvg = `
@@ -155,7 +202,7 @@
     `;
 
     const container = document.getElementById("tgButtons");
-    let thirdButtonClickedOnce = false;
+    const clickedOnce = new Set();
 
     function openTargetUrl(targetUrl) {
       const link = document.createElement("a");
@@ -185,21 +232,14 @@
           return;
         }
 
-        // केवल ऊपर से तीसरे बटन (index === 2) पर: 1st click = Ad, 2nd click = Channel Link
-        if (index === 2) {
-          if (!thirdButtonClickedOnce) {
-            thirdButtonClickedOnce = true;
-            button.classList.add("unlocked");
-            button.querySelector(".tg-action").textContent = "JOIN";
-            openTargetUrl(thirdButtonAdUrl);
-          } else {
-            openTargetUrl(item.url);
-          }
-          return;
+        if (!clickedOnce.has(index)) {
+          clickedOnce.add(index);
+          button.classList.add("unlocked");
+          button.querySelector(".tg-action").textContent = "JOIN";
+          openTargetUrl(adUrl);
+        } else {
+          openTargetUrl(item.url);
         }
-
-        // बाकी सभी बटन सीधे चैनल लिंक खोलेंगे
-        openTargetUrl(item.url);
       });
 
       container.appendChild(button);
